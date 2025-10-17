@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rych & Co - Excellence in Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --text: #333;
+            --text-light: #7f8c8d;
+        }
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header et Navigation */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .language-switcher {
+            margin-left: 1rem;
+        }
+
+        .language-switcher select {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .slogan {
+            font-style: italic;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+
+        /* Sections générales */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 10px auto;
+        }
+
+        /* À propos */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .commitments {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .commitment-item {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .commitment-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .commitment-item i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Cours */
+        .courses {
+            background-color: var(--light);
+        }
+
+        .course-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .course-image {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .course-content p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .course-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* Équipe */
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .team-member {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+            border: 5px solid var(--light);
+        }
+
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .member-role {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Enseignants */
+        .teacher-section {
+            background-color: var(--light);
+        }
+
+        .teacher-info {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .teacher-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .teacher-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .teacher-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .teacher-point i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-top: 0.2rem;
+        }
+
+        /* Témoignages */
+        .testimonials {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .testimonials .section-title h2 {
+            color: white;
+        }
+
+        .testimonial-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.2);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        .testimonial-text {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .author-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        /* Inscription */
+        .registration {
+            background-color: var(--light);
+        }
+
+        .registration-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .registration-info {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .registration-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            background-color: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .payment-details {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .registration-form {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+
+        /* Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary);
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0 1rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--primary);
+                transition: left 0.3s;
+                padding: 2rem;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .registration-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Rych & <span>Co</span></a>
+            
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#teachers">Teachers</a></li>
+                    <li><a href="#registration">Registration</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                
+                <div class="language-switcher">
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="fr">Français</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Rych & Co - Excellence in Education</h1>
+            <p class="slogan">"Transforming your future through quality education"</p>
+            <p>Discover our high-quality courses designed to help you achieve your academic and professional goals.</p>
+            <div class="cta-buttons">
+                <a href="#registration" class="btn">Register Now</a>
+                <a href="https://chat.whatsapp.com/IH2Gc200lwy5w7rdVgUn9n?mode=wwc" class="btn btn-accent" target="_blank">Join WhatsApp</a>
+                <a href="https://www.youtube.com/channel/UCRpMF-vYBzFZ3fvYp4aFe_A" class="btn" target="_blank">View YouTube Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Rych & Co</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Vision</h3>
+                    <p>To become the reference for French language teaching and promotion of French culture in East Africa, inspiring a genuine passion for the language, elegance, and French beauty.</p>
+                    
+                    <h3>Our Mission</h3>
+                    <p>To transmit the French language as a living heritage, a sensory and intellectual experience, and a lever for personal fulfillment through a caring, personalized approach connected to the realities of our learners.</p>
+                    
+                    <h3>Who We Are</h3>
+                    <p>Rych and Co is a company founded by BOUNANGHA Sarah Rychcaelle and NGUEMA Jean-Luc Alric, two visionary young Gabonese individuals driven by the desire to build a bridge between Francophone excellence, African innovation, and quality training. Born from a shared passion for knowledge transmission, Rych and Co embodies a new generation of modern, accessible, and inspired African educational companies. While our heart beats to the rhythm of French beauty, our mission extends far beyond language. We believe that education is a universal key, capable of opening new horizons in an ever-changing world. Thus, our structure brings together a dynamic team of qualified teachers in various complementary fields:
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>French language</li>
+                            <li>Programming and digital technologies</li>
+                            <li>Marketing (traditional & digital)</li>
+                            <li>Economics</li>
+                        </ul>
+                    Through these areas of expertise, Rych and Co is committed to providing rich, modern training adapted to the needs of today's world and teaching where rigor blends with passion, and where every learner finds the tools to reveal their potential.</p>
+                </div>
+                
+                <div class="about-image">
+                    <img src="./logo.jpeg" alt="Rych & Co Team">
+                </div>
+            </div>
+            
+            <div class="commitments">
+                <div class="commitment-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Teaching Quality</h3>
+                    <p>Our courses are designed by experts and constantly updated.</p>
+                </div>
+                
+                <div class="commitment-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Active Community</h3>
+                    <p>Join a community of motivated learners from around the world.</p>
+                </div>
+                
+                <div class="commitment-item">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Interactive Platform</h3>
+                    <p>Learn through live sessions and rich multimedia content.</p>
+                </div>
+                
+                <div class="commitment-item">
+                    <i class="fas fa-headset"></i>
+                    <h3>Continuous Support</h3>
+                    <p>Our team is available to answer all your questions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Courses</h2>
+                <p>Discover our available courses and prepare for the next sessions</p>
+            </div>
+            
+            <div class="course-cards">
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="./french.jpeg" alt="French">
+                    </div>
+                    <div class="course-content">
+                        <h3>French - All Levels</h3>
+                        <p>Master the French language regardless of your current level. From beginner to advanced.</p>
+                        <p class="course-price">From $50</p>
+                        <a href="#registration" class="btn">Register</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Marketing">
+                    </div>
+                    <div class="course-content">
+                        <h3>Marketing - Basics</h3>
+                        <p>Learn the fundamentals of digital and traditional marketing to grow your business.</p>
+                        <p class="course-price">From $60</p>
+                        <a href="#registration" class="btn">Register</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="./eco2.jpeg" alt="Economics">
+                    </div>
+                    <div class="course-content">
+                        <h3>International Economics</h3>
+                        <p>Understand the mechanisms of the global economy and its impacts on markets.</p>
+                        <p class="course-price">From $70</p>
+                        <a href="#registration" class="btn">Register</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="./tech.jpeg" alt="Programming">
+                    </div>
+                    <div class="course-content">
+                        <h3>Programming - Basic & Intermediate</h3>
+                        <p>Introduction to programming with popular languages like Python, JavaScript and Java.</p>
+                        <p class="course-price">From $80</p>
+                        <a href="#registration" class="btn">Register</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title" style="margin-top: 3rem;">
+                <h3>Advantages of Learning with Us</h3>
+            </div>
+            
+            <div class="commitments">
+                <div class="commitment-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Expert Teachers</h3>
+                    <p>Native French-speaking teachers - you hear, speak and learn "real French".</p>
+                </div>
+                
+                <div class="commitment-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>100% Online Courses</h3>
+                    <p>Take your courses from home (Zoom / Google Meet).</p>
+                </div>
+                
+                <div class="commitment-item">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Progressive Method</h3>
+                    <p>Progressive method - grammar + conversation + interactive exercises.</p>
+                </div>
+                
+                <div class="commitment-item">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Secure Payment</h3>
+                    <p>Multiple secure payment options available.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Team</h2>
+            </div>
+            
+            <div class="team-members">
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="./sarah.jpeg" alt="Founder">
+                    </div>
+                    <div class="member-info">
+                        <h3>Sarah Denissia Rychcaelle</h3>
+                        <p class="member-role">Founder & CEO</p>
+                        <p>Education expert with over 10 years of experience in teaching and training. Passionate about pedagogical innovation and linguistics.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="alric.jpeg" alt="Co-founder">
+                    </div>
+                    <div class="member-info">
+                        <h3>Ngeuma Jean-Luc Alric</h3>
+                        <p class="member-role">Co-founder & Pedagogical Director</p>
+                        <p>Specialist in educational program development with a master's degree in educational sciences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers -->
+    <section class="teacher-section" id="teachers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Become a Teacher at Rych & Co</h2>
+            </div>
+            
+            <div class="teacher-info">
+                <h3>Join Our Team of Passionate Educators</h3>
+                <p>We are looking for dedicated teachers to join our team and share their knowledge with learners worldwide. At Rych & Co, we value expertise, passion for teaching, and commitment to student success.</p>
+                
+                <div class="teacher-points">
+                    <div class="teacher-point">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Flexible Schedule</h4>
+                            <p>Choose your own teaching hours according to your availability.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-point">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Competitive Compensation</h4>
+                            <p>Benefit from attractive remuneration based on your experience and expertise.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-point">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Technical Support</h4>
+                            <p>Our technical team assists you with all platform-related questions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-point">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Professional Development</h4>
+                            <p>Access continuous training to improve your teaching skills.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#teacher-application" class="btn">Apply as a Teacher</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Student Testimonials</h2>
+            </div>
+            
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>The French courses allowed me to significantly improve my language skills. I highly recommend Rych & Co!</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-photo">
+                            <img src="./WhatsApp Image 2025-10-07 at 3.00.57 PM (1).jpeg" alt="Jephte">
+                        </div>
+                        <div class="author-info">
+                            <h4>Jephte Mulegwa</h4>
+                            <p>French Student</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>The programming course was exactly what I needed to change careers. The teachers are exceptional!</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-photo">
+                            <img src="./samuelka.jpeg" alt="Samuel">
+                        </div>
+                        <div class="author-info">
+                            <h4>Samuel Kabeya</h4>
+                            <p>Programming Student</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>I took the international economics course and was impressed by the quality of content and teacher professionalism.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-photo">
+                            <img src="plamedie.jpeg" alt="Plamedie">
+                        </div>
+                        <div class="author-info">
+                            <h4>Plamedie Nk.</h4>
+                            <p>Economics Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://www.youtube.com/channel/UCRpMF-vYBzFZ3fvYp4aFe_A" class="btn btn-accent" target="_blank">Discover More Testimonials</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration -->
+    <section class="registration" id="registration">
+        <div class="container">
+            <div class="section-title">
+                <h2>Course Registration</h2>
+                <p>Join our next sessions and start your learning journey</p>
+            </div>
+            
+            <div class="registration-container">
+                <div class="registration-info">
+                    <h3>Session Information</h3>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <div>
+                            <h4>Next Session</h4>
+                            <p>Starting January 15, 2026</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Course Duration</h4>
+                            <p>8 to 12 weeks depending on the chosen course</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-video"></i>
+                        <div>
+                            <h4>Platforms Used</h4>
+                            <p>Zoom and Google Meet for live sessions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div>
+                            <h4>Payment Methods</h4>
+                            <p>M-Pesa Kenya, PayPal, Visa Card, TapTap Send</p>
+                            <div class="payment-methods">
+                                <div class="payment-method">M-Pesa</div>
+                                <div class="payment-method">PayPal</div>
+                                <div class="payment-method">Visa</div>
+                                <div class="payment-method">TapTap Send</div>
+                            </div>
+                            <div class="payment-details">
+                                <p><strong>Payment Details:</strong></p>
+                                <p>M-Pesa: +254-792-791-876</p>
+                                <p>PayPal: rychcaellebounagha@gmail.com</p>
+                                <p>TapTap Send: +241-04-95-84-83</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="registration-form">
+                    <h3>Registration Form</h3>
+                    <form id="registrationForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp Number</label>
+                            <input type="tel" id="whatsapp" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="course">Selected Course</label>
+                            <select id="course" class="form-control" required>
+                                <option value="">Select a course</option>
+                                <option value="french">French - All Levels</option>
+                                <option value="marketing">Marketing - Basics</option>
+                                <option value="economy">International Economics</option>
+                                <option value="programming">Programming - Basic & Intermediate</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="payment">Payment Method</label>
+                            <select id="payment" class="form-control" required>
+                                <option value="">Select a payment method</option>
+                                <option value="mpesa">M-Pesa Kenya</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="visa">Visa Card</option>
+                                <option value="taptap">TapTap Send</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Register Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teacher Application -->
+    <section class="registration" id="teacher-application">
+        <div class="container">
+            <div class="section-title">
+                <h2>Teacher Application</h2>
+                <p>Join our team of passionate educators</p>
+            </div>
+            
+            <div class="registration-container">
+                <div class="registration-info">
+                    <h3>Why Teach with Us?</h3>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <div>
+                            <h4>Share Your Expertise</h4>
+                            <p>Help students achieve their goals while doing what you love.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h4>Global Reach</h4>
+                            <p>Teach students from around the world without leaving your home.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h4>Professional Growth</h4>
+                            <p>Access training and resources to enhance your teaching skills.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-handshake"></i>
+                        <div>
+                            <h4>Supportive Community</h4>
+                            <p>Join a team of educators who support and learn from each other.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="registration-form">
+                    <h3>Application Form</h3>
+                    <form id="teacherForm">
+                        <div class="form-group">
+                            <label for="teacher-name">Full Name</label>
+                            <input type="text" id="teacher-name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="teacher-email">Email Address</label>
+                            <input type="email" id="teacher-email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="teacher-phone">Phone Number</label>
+                            <input type="tel" id="teacher-phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="teacher-subject">Subject to Teach</label>
+                            <select id="teacher-subject" class="form-control" required>
+                                <option value="">Select a subject</option>
+                                <option value="french">French</option>
+                                <option value="programming">Programming</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="economics">Economics</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="teacher-experience">Teaching Experience (years)</label>
+                            <input type="number" id="teacher-experience" class="form-control" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="teacher-qualifications">Qualifications</label>
+                            <textarea id="teacher-qualifications" class="form-control" rows="3" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+254-792-791-876</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>rychcaellebounagha@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>+241-04-95-84-83</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-share-alt"></i>
+                        <div>
+                            <h4>Social Media</h4>
+                            <div class="social-links">
+                                <a href="https://facebook.com/rychandco" class="social-link" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://twitter.com/rychandco" class="social-link" target="_blank"><i class="fab fa-twitter"></i></a>
+                                <a href="https://instagram.com/rychandco" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+                                <a href="https://linkedin.com/company/rychandco" class="social-link" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="https://www.youtube.com/channel/UCRpMF-vYBzFZ3fvYp4aFe_A" class="social-link" target="_blank"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.808723999999!2d36.821159!3d-1.292066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d3b3e7c3a5%3A0x5a5c5f5b5c5f5b5c!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2ske!4v1622641466735!5m2!1sen!2ske" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Rych & Co</h3>
+                    <p>Excellence in education since 2020. We are committed to providing quality courses accessible to all.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#registration">Registration</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive our latest news and special offers.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Rych & Co. All rights reserved. | Legal Notice | Powered by <a href="#" style="color: var(--secondary);">Kabeya Tech Group</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Changement de langue
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            if(this.value === 'fr') {
+                // Ici, vous pouvez rediriger vers la version française ou changer le contenu dynamiquement
+                alert('Version française bientôt disponible!');
+                this.value = 'en'; // Revenir à l'anglais pour l'instant
+            }
+        });
+
+        // Formulaire d'inscription
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupérer les données du formulaire
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Envoyer les données par email (utilisation d'un service tiers comme EmailJS)
+            // Pour l'instant, nous affichons simplement une alerte
+            alert('Thank you for your registration! We will contact you soon.');
+            this.reset();
+        });
+
+        // Formulaire d'enseignant
+        document.getElementById('teacherForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupérer les données du formulaire
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Envoyer les données par email (utilisation d'un service tiers comme EmailJS)
+            // Pour l'instant, nous affichons simplement une alerte
+            alert('Thank you for your application! We will review it and contact you soon.');
+            this.reset();
+        });
+
+        // Fermer le menu mobile en cliquant sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav').classList.remove('active');
+            });
+        });
+
+        // Smooth scroll pour les liens d'ancrage
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
